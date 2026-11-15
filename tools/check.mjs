@@ -2,7 +2,6 @@ import fs from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { createHash } from "node:crypto";
-import { SCENES, sceneDocuments } from "./export_v2.mjs";
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 export const sha = (data) => createHash("sha256").update(data).digest("hex");
 export function localReferences(text) {
@@ -13,8 +12,6 @@ export function localReferences(text) {
 export async function inventory() {
   const english = await fs.readFile(path.join(root, "profile/README.md"), "utf8");
   const chinese = await fs.readFile(path.join(root, "profile/README.zh-CN.md"), "utf8");
-  const preview = await fs.readFile(path.join(root, "preview-v2.html"), "utf8");
-  sceneDocuments(preview);
   const assetsFor = (text) => localReferences(text).sort();
   if (JSON.stringify(assetsFor(english)) !== JSON.stringify(assetsFor(chinese)))
     throw new Error("Bilingual profiles must use the same artwork");
@@ -25,26 +22,16 @@ export async function inventory() {
   for (const text of [english, chinese])
     for (const match of text.matchAll(/<img\b([^>]+)>/g))
       if (!/alt="[^"]+"/.test(match[1])) throw new Error("Profile image needs descriptive alt text");
-  const paths = new Set([
-    "preview-v2.html",
-    "profile/README.md",
-    "profile/README.zh-CN.md",
-    "concept-v2-assets/bricolage-OFL.txt",
-    "preview-assets/dm-mono-400-license.txt",
-  ]);
+  const paths = new Set(["profile/README.md", "profile/README.zh-CN.md"]);
   for (const [text, base] of [
     [english, "profile"],
     [chinese, "profile"],
-    [preview, ""],
   ])
     for (const name of localReferences(text)) {
       const target = path.resolve(root, base, name);
       if (!target.startsWith(root + path.sep)) throw new Error(`External local asset: ${name}`);
       paths.add(path.relative(root, target));
     }
-  // Quiet Table is a retained visual study, independent from the current bilingual profile.
-  for (const name of Object.keys(SCENES))
-    for (const suffix of ["", "-mobile"]) paths.add(`profile/assets/v2/quiet-${name}${suffix}.webp`);
   if (assetsFor(english).length !== 10)
     throw new Error("Expected ten responsive assets in the current profile");
   const result = {};
@@ -70,7 +57,7 @@ export async function check() {
       "Artwork/source inventory changed. Review the files, then run node tools/check.mjs --write-manifest.",
     );
   console.log(
-    `PASS: ${Object.keys(actual).length} source/artwork files, bilingual profile links, current artwork, retained study images and font licences`,
+    `PASS: ${Object.keys(actual).length} source/artwork files, bilingual profile links, current artwork`,
   );
 }
 if (process.argv[1] && pathToFileURL(path.resolve(process.argv[1])).href === import.meta.url) {

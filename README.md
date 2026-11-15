@@ -1,49 +1,13 @@
 # VeryFun Studio organization profile
 
-`profile/README.md` is the published English organization landing page, with
-`profile/README.zh-CN.md` beside it. Its ten responsive light/dark and game-preview
-assets live in `assets/veryfun-20261029/`. Text links remain native, accessible
-GitHub links.
+`profile/README.md` is the published English organization page; `profile/README.zh-CN.md` is its Chinese edition. Both use the same ten responsive light/dark and game-preview assets in `assets/veryfun-20261029/`. Navigation remains native GitHub links.
 
-`preview-v2.html` and `profile/assets/v2/` hold the Quiet Table visual study. Its
-exporter is independent from the bilingual profile; running it does not replace
-the current profile artwork.
-
-## Verify and export
-
-Node is pinned in `.nvmrc`. Asset and source checks need no npm install:
+## Verification and publishing
 
 ```sh
 npm run check
 ```
 
-Export uses the repository's own pinned Playwright, with no sibling repository
-or fixed local port. Install its browser once:
+The checker needs only the Node version in `.nvmrc`. It verifies both language editions, image alternatives, local assets and the committed SHA-256 inventory. After reviewing an intentional artwork change, run `node tools/check.mjs --write-manifest` and check again.
 
-```sh
-npm ci
-npx playwright install chromium
-npm run test:browser                 # export all ten scenes into a temporary directory
-npm run export -- --output /tmp/quiet-table-review
-```
-
-Review desktop and mobile study scenes before using `npm run export` to replace
-only the retained `profile/assets/v2/` study images. `CHROME_PATH` can select an existing Chrome installation.
-The exporter loads local fonts and decodes every image, renders all scenes in
-isolation, and only copies results after every scene succeeds. Temporary files,
-servers and browser sessions are closed on completion or failure.
-
-`assets-manifest.json` records the current source and published artwork hashes;
-it is an inventory, not a claim that an older image was rendered by a newer tool.
-After intentional changes and visual review, refresh it with:
-
-```sh
-node tools/check.mjs --write-manifest
-npm run check
-```
-
-CI checks both profile languages and the committed inventory, then independently exports all ten study scenes into
-temporary storage. It never overwrites published artwork during tests. Source
-material and licences are described in [ASSETS.md](ASSETS.md).
-
-`SECURITY.md` supplies the organization's default vulnerability reporting policy.
+Push verified changes to the default branch to publish the GitHub organization profile. No separate web server or image exporter is required. [ASSETS.md](ASSETS.md) describes source material; [SECURITY.md](SECURITY.md) defines vulnerability reporting.
