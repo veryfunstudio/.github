@@ -1,0 +1,170 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 672" width="1600" height="672" role="img" aria-labelledby="name description" font-family="Arial, Helvetica, sans-serif">
+<title id="name">VeryFun Studio · Arrow Out</title>
+<desc id="description">First light. Which marked arrow has a clear path out of the board?</desc>
+<defs>
+  <clipPath id="frame"><rect width="1600" height="672" rx="32"/></clipPath>
+  <linearGradient id="felt" x1="0" y1="0" x2=".4" y2="1"><stop stop-color="#1b302e"/><stop offset="1" stop-color="#091315"/></linearGradient>
+  <radialGradient id="halo"><stop stop-color="#183c37"/><stop offset="1" stop-color="#183c37" stop-opacity="0"/></radialGradient>
+  <pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="11" cy="11" r="1.65" fill="#5a887c" opacity=".36"/></pattern>
+  <linearGradient id="face-D" x1="0" y1="0" x2=".18" y2="1"><stop stop-color="#ffbd92"/><stop offset="1" stop-color="#ff865b"/></linearGradient>
+<linearGradient id="face-L" x1="0" y1="0" x2=".18" y2="1"><stop stop-color="#e1ceff"/><stop offset="1" stop-color="#ae94f8"/></linearGradient>
+<linearGradient id="face-R" x1="0" y1="0" x2=".18" y2="1"><stop stop-color="#fff4a2"/><stop offset="1" stop-color="#f8cb55"/></linearGradient>
+<linearGradient id="face-U" x1="0" y1="0" x2=".18" y2="1"><stop stop-color="#adf7d3"/><stop offset="1" stop-color="#51d6a7"/></linearGradient>
+</defs>
+<g clip-path="url(#frame)">
+  <rect width="1600" height="672" fill="#11191c"/>
+  <g transform="translate(1178 362) scale(1.04)">
+  <circle r="580" fill="url(#halo)"/>
+  <circle r="493" fill="url(#dots)"/>
+  <g fill="none" stroke="#33695a" stroke-width="2">
+    <circle r="368" opacity=".64"/><circle r="415" stroke-dasharray="6 13" opacity=".72"/>
+    <path d="M-306 -204A368 368 0 0 1 -242 -277M304 206A368 368 0 0 1 245 275" stroke-width="5" stroke-linecap="round"/>
+  </g>
+  <g fill="#ff905f">
+    <path d="M-314 -195Q-313 -166 -289 -164Q-314 -164 -314 -134Q-315 -164 -339 -164Q-314 -166 -314 -195"/>
+    <circle cx="303" cy="209" r="8"/>
+  </g>
+  <path d="M290 -234Q290 -209 312 -209Q290 -209 290 -184Q290 -209 268 -209Q290 -209 290 -234" fill="#fff7e8"/>
+</g>
+  <g transform="translate(1178 362) scale(1.04)">
+  <rect x="-248" y="-228" width="496" height="491" rx="48" fill="#060d11" opacity=".17"/>
+  <rect x="-246" y="-240" width="492" height="492" rx="44" fill="#28433e" stroke="#162825" stroke-width="3"/>
+  <rect x="-246" y="-248" width="492" height="492" rx="44" fill="url(#felt)" stroke="#43655b" stroke-width="3"/>
+  <rect x="-236" y="-238" width="472" height="472" rx="36" fill="none" stroke="#263e39" stroke-width="2"/>
+  <circle cx="-184" cy="-184" r="5" fill="#35494a"/>
+  <circle cx="-92" cy="-184" r="5" fill="#35494a"/>
+  <circle cx="92" cy="-184" r="5" fill="#35494a"/>
+  <circle cx="184" cy="-184" r="5" fill="#35494a"/>
+  <circle cx="-184" cy="-92" r="5" fill="#35494a"/>
+  <circle cx="184" cy="-92" r="5" fill="#35494a"/>
+  <circle cx="-184" cy="92" r="5" fill="#35494a"/>
+  <circle cx="184" cy="92" r="5" fill="#35494a"/>
+  <circle cx="-184" cy="184" r="5" fill="#35494a"/>
+  <circle cx="-92" cy="184" r="5" fill="#35494a"/>
+  <circle cx="92" cy="184" r="5" fill="#35494a"/>
+  <circle cx="184" cy="184" r="5" fill="#35494a"/>
+  <g id="tile-2" transform="translate(0 -184)">
+  <rect x="-43" y="-33" width="86" height="83" rx="22" fill="#03090b" opacity=".75"/>
+  <rect x="-42" y="-37" width="84" height="82" rx="21" fill="#ad4325"/>
+  <rect x="-42" y="-44" width="84" height="82" rx="21" fill="url(#face-D)" stroke="#ffffff" stroke-opacity=".75" stroke-width="2"/>
+  <path d="M-35 -32Q-31 -41 -19 -41H20Q32 -41 36 -31" stroke="#fff" stroke-opacity=".65" stroke-width="3" stroke-linecap="round" fill="none"/>
+  <path d="M0 18V-18M-17 -1L0 -18 17 -1" fill="none" stroke="#16222d" stroke-width="9" stroke-linejoin="round" stroke-linecap="round" transform="translate(0 -3) rotate(180)"/>
+</g>
+  <g id="tile-6" transform="translate(-92 -92)">
+  <rect x="-43" y="-33" width="86" height="83" rx="22" fill="#03090b" opacity=".75"/>
+  <rect x="-42" y="-37" width="84" height="82" rx="21" fill="#ad4325"/>
+  <rect x="-42" y="-44" width="84" height="82" rx="21" fill="url(#face-D)" stroke="#ffffff" stroke-opacity=".75" stroke-width="2"/>
+  <path d="M-35 -32Q-31 -41 -19 -41H20Q32 -41 36 -31" stroke="#fff" stroke-opacity=".65" stroke-width="3" stroke-linecap="round" fill="none"/>
+  <path d="M0 18V-18M-17 -1L0 -18 17 -1" fill="none" stroke="#16222d" stroke-width="9" stroke-linejoin="round" stroke-linecap="round" transform="translate(0 -3) rotate(180)"/>
+</g>
+  <g id="tile-7" transform="translate(0 -92)">
+  <rect x="-43" y="-33" width="86" height="83" rx="22" fill="#03090b" opacity=".75"/>
+  <rect x="-42" y="-37" width="84" height="82" rx="21" fill="#b27921"/>
+  <rect x="-42" y="-44" width="84" height="82" rx="21" fill="url(#face-R)" stroke="#ffffff" stroke-opacity=".75" stroke-width="2"/>
+  <path d="M-35 -32Q-31 -41 -19 -41H20Q32 -41 36 -31" stroke="#fff" stroke-opacity=".65" stroke-width="3" stroke-linecap="round" fill="none"/>
+  <path d="M0 18V-18M-17 -1L0 -18 17 -1" fill="none" stroke="#16222d" stroke-width="9" stroke-linejoin="round" stroke-linecap="round" transform="translate(0 -3) rotate(90)"/>
+</g>
+  <g id="tile-8" transform="translate(92 -92)">
+  <rect x="-43" y="-33" width="86" height="83" rx="22" fill="#03090b" opacity=".75"/>
+  <rect x="-42" y="-37" width="84" height="82" rx="21" fill="#248663"/>
+  <rect x="-42" y="-44" width="84" height="82" rx="21" fill="url(#face-U)" stroke="#ffffff" stroke-opacity=".75" stroke-width="2"/>
+  <path d="M-35 -32Q-31 -41 -19 -41H20Q32 -41 36 -31" stroke="#fff" stroke-opacity=".65" stroke-width="3" stroke-linecap="round" fill="none"/>
+  <path d="M0 18V-18M-17 -1L0 -18 17 -1" fill="none" stroke="#16222d" stroke-width="9" stroke-linejoin="round" stroke-linecap="round" transform="translate(0 -3) rotate(0)"/>
+</g>
+  <g id="tile-10" transform="translate(-184 0)">
+  <rect x="-43" y="-33" width="86" height="83" rx="22" fill="#03090b" opacity=".75"/>
+  <rect x="-42" y="-37" width="84" height="82" rx="21" fill="#ad4325"/>
+  <rect x="-42" y="-44" width="84" height="82" rx="21" fill="url(#face-D)" stroke="#ffffff" stroke-opacity=".75" stroke-width="2"/>
+  <path d="M-35 -32Q-31 -41 -19 -41H20Q32 -41 36 -31" stroke="#fff" stroke-opacity=".65" stroke-width="3" stroke-linecap="round" fill="none"/>
+  <path d="M0 18V-18M-17 -1L0 -18 17 -1" fill="none" stroke="#16222d" stroke-width="9" stroke-linejoin="round" stroke-linecap="round" transform="translate(0 -3) rotate(180)"/>
+</g>
+  <g id="tile-11" transform="translate(-92 0)">
+  <rect x="-43" y="-33" width="86" height="83" rx="22" fill="#03090b" opacity=".75"/>
+  <rect x="-42" y="-37" width="84" height="82" rx="21" fill="#7152b7"/>
+  <rect x="-42" y="-44" width="84" height="82" rx="21" fill="url(#face-L)" stroke="#ffffff" stroke-opacity=".75" stroke-width="2"/>
+  <path d="M-35 -32Q-31 -41 -19 -41H20Q32 -41 36 -31" stroke="#fff" stroke-opacity=".65" stroke-width="3" stroke-linecap="round" fill="none"/>
+  <path d="M0 18V-18M-17 -1L0 -18 17 -1" fill="none" stroke="#16222d" stroke-width="9" stroke-linejoin="round" stroke-linecap="round" transform="translate(0 -3) rotate(-90)"/>
+</g>
+  <g id="tile-12" transform="translate(0 0)">
+  <rect x="-43" y="-33" width="86" height="83" rx="22" fill="#03090b" opacity=".75"/>
+  <rect x="-42" y="-37" width="84" height="82" rx="21" fill="#7152b7"/>
+  <rect x="-42" y="-44" width="84" height="82" rx="21" fill="url(#face-L)" stroke="#ffffff" stroke-opacity=".75" stroke-width="2"/>
+  <path d="M-35 -32Q-31 -41 -19 -41H20Q32 -41 36 -31" stroke="#fff" stroke-opacity=".65" stroke-width="3" stroke-linecap="round" fill="none"/>
+  <path d="M0 18V-18M-17 -1L0 -18 17 -1" fill="none" stroke="#16222d" stroke-width="9" stroke-linejoin="round" stroke-linecap="round" transform="translate(0 -3) rotate(-90)"/>
+</g>
+  <g id="tile-13" transform="translate(92 0)">
+  <rect x="-43" y="-33" width="86" height="83" rx="22" fill="#03090b" opacity=".75"/>
+  <rect x="-42" y="-37" width="84" height="82" rx="21" fill="#248663"/>
+  <rect x="-42" y="-44" width="84" height="82" rx="21" fill="url(#face-U)" stroke="#ffffff" stroke-opacity=".75" stroke-width="2"/>
+  <path d="M-35 -32Q-31 -41 -19 -41H20Q32 -41 36 -31" stroke="#fff" stroke-opacity=".65" stroke-width="3" stroke-linecap="round" fill="none"/>
+  <path d="M0 18V-18M-17 -1L0 -18 17 -1" fill="none" stroke="#16222d" stroke-width="9" stroke-linejoin="round" stroke-linecap="round" transform="translate(0 -3) rotate(0)"/>
+</g>
+  <g id="tile-14" transform="translate(184 0)">
+  <rect x="-43" y="-33" width="86" height="83" rx="22" fill="#03090b" opacity=".75"/>
+  <rect x="-42" y="-37" width="84" height="82" rx="21" fill="#7152b7"/>
+  <rect x="-42" y="-44" width="84" height="82" rx="21" fill="url(#face-L)" stroke="#ffffff" stroke-opacity=".75" stroke-width="2"/>
+  <path d="M-35 -32Q-31 -41 -19 -41H20Q32 -41 36 -31" stroke="#fff" stroke-opacity=".65" stroke-width="3" stroke-linecap="round" fill="none"/>
+  <path d="M0 18V-18M-17 -1L0 -18 17 -1" fill="none" stroke="#16222d" stroke-width="9" stroke-linejoin="round" stroke-linecap="round" transform="translate(0 -3) rotate(-90)"/>
+</g>
+  <g id="tile-16" transform="translate(-92 92)">
+  <rect x="-43" y="-33" width="86" height="83" rx="22" fill="#03090b" opacity=".75"/>
+  <rect x="-42" y="-37" width="84" height="82" rx="21" fill="#b27921"/>
+  <rect x="-42" y="-44" width="84" height="82" rx="21" fill="url(#face-R)" stroke="#ffffff" stroke-opacity=".75" stroke-width="2"/>
+  <path d="M-35 -32Q-31 -41 -19 -41H20Q32 -41 36 -31" stroke="#fff" stroke-opacity=".65" stroke-width="3" stroke-linecap="round" fill="none"/>
+  <path d="M0 18V-18M-17 -1L0 -18 17 -1" fill="none" stroke="#16222d" stroke-width="9" stroke-linejoin="round" stroke-linecap="round" transform="translate(0 -3) rotate(90)"/>
+</g>
+  <g id="tile-17" transform="translate(0 92)">
+  <rect x="-43" y="-33" width="86" height="83" rx="22" fill="#03090b" opacity=".75"/>
+  <rect x="-42" y="-37" width="84" height="82" rx="21" fill="#b27921"/>
+  <rect x="-42" y="-44" width="84" height="82" rx="21" fill="url(#face-R)" stroke="#ffffff" stroke-opacity=".75" stroke-width="2"/>
+  <path d="M-35 -32Q-31 -41 -19 -41H20Q32 -41 36 -31" stroke="#fff" stroke-opacity=".65" stroke-width="3" stroke-linecap="round" fill="none"/>
+  <path d="M0 18V-18M-17 -1L0 -18 17 -1" fill="none" stroke="#16222d" stroke-width="9" stroke-linejoin="round" stroke-linecap="round" transform="translate(0 -3) rotate(90)"/>
+</g>
+  <g id="tile-18" transform="translate(92 92)">
+  <rect x="-43" y="-33" width="86" height="83" rx="22" fill="#03090b" opacity=".75"/>
+  <rect x="-42" y="-37" width="84" height="82" rx="21" fill="#248663"/>
+  <rect x="-42" y="-44" width="84" height="82" rx="21" fill="url(#face-U)" stroke="#ffffff" stroke-opacity=".75" stroke-width="2"/>
+  <path d="M-35 -32Q-31 -41 -19 -41H20Q32 -41 36 -31" stroke="#fff" stroke-opacity=".65" stroke-width="3" stroke-linecap="round" fill="none"/>
+  <path d="M0 18V-18M-17 -1L0 -18 17 -1" fill="none" stroke="#16222d" stroke-width="9" stroke-linejoin="round" stroke-linecap="round" transform="translate(0 -3) rotate(0)"/>
+</g>
+  <g id="tile-22" transform="translate(0 184)">
+  <rect x="-43" y="-33" width="86" height="83" rx="22" fill="#03090b" opacity=".75"/>
+  <rect x="-42" y="-37" width="84" height="82" rx="21" fill="#b27921"/>
+  <rect x="-42" y="-44" width="84" height="82" rx="21" fill="url(#face-R)" stroke="#ffffff" stroke-opacity=".75" stroke-width="2"/>
+  <path d="M-35 -32Q-31 -41 -19 -41H20Q32 -41 36 -31" stroke="#fff" stroke-opacity=".65" stroke-width="3" stroke-linecap="round" fill="none"/>
+  <path d="M0 18V-18M-17 -1L0 -18 17 -1" fill="none" stroke="#16222d" stroke-width="9" stroke-linejoin="round" stroke-linecap="round" transform="translate(0 -3) rotate(90)"/>
+</g>
+  <g id="choice-1-2" transform="translate(0 -295)">
+  <path d="M0 24V51" stroke="#fff7e8" stroke-width="5" stroke-linecap="round"/>
+  <circle r="33" fill="#fff7e8" stroke="#11191c" stroke-width="5"/>
+  <text y="13" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="37" fill="#11191c" text-anchor="middle">1</text>
+</g>
+  <g id="choice-2-10" transform="translate(-299 -3)">
+  <path d="M24 0H56" stroke="#fff7e8" stroke-width="5" stroke-linecap="round"/>
+  <circle r="33" fill="#fff7e8" stroke="#11191c" stroke-width="5"/>
+  <text y="13" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="37" fill="#11191c" text-anchor="middle">2</text>
+</g>
+  <g id="choice-3-14" transform="translate(299 -3)">
+  <path d="M-24 0H-56" stroke="#fff7e8" stroke-width="5" stroke-linecap="round"/>
+  <circle r="33" fill="#fff7e8" stroke="#11191c" stroke-width="5"/>
+  <text y="13" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="37" fill="#11191c" text-anchor="middle">3</text>
+</g>
+</g>
+  <g transform="translate(82 69) scale(1.1)">
+  <path d="M0 0H16L43 48H27Z" fill="#ed7038"/>
+  <path d="M37 0H68L62 12H49V19H59L53 30H49L43 48 34 32 41 23 30 11Z" fill="#fff7e8"/>
+  <circle cx="55" cy="44" r="3.5" fill="#efa829"/><circle cx="65" cy="44" r="3.5" fill="#8ba77d"/>
+  <text x="84" y="36" fill="#fff7e8" font-size="34" letter-spacing="-1.35" font-weight="700">VeryFun Studio</text>
+</g>
+  <text x="69" y="312" fill="#fff7e8" font-size="153" font-weight="750" letter-spacing="-9">Arrow<tspan dx="26" font-family="Georgia, 'Times New Roman', serif" font-style="italic" font-weight="600" letter-spacing="-8" fill="#ff905f">Out</tspan></text>
+  <text x="84" y="391" font-size="39" letter-spacing="-1.2" fill="#bdd1c9">Which marked arrow can leave?</text>
+  <g transform="translate(83 477) scale(1.08)">
+  <rect width="436" height="92" rx="46" fill="#9bf4cf"/>
+  <path d="M42 29Q37 26 37 33V59Q37 66 43 62L67 48Q71 46 66 43Z" fill="#10241d"/>
+  <text x="84" y="59" fill="#10241d" font-size="36" font-weight="700" letter-spacing="-1">Play in browser</text>
+  <path d="M365 60 393 32M365 32H393V60" fill="none" stroke="#10241d" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+  <text x="597" y="536" font-family="ui-monospace, Menlo, Consolas, monospace" font-weight="600" font-size="24" letter-spacing="2" fill="#bdd1c9">01 / 03</text>
+</g>
+<rect x="1" y="1" width="1598" height="670" rx="31" fill="none" stroke="#2d4943" stroke-width="2"/>
+</svg>

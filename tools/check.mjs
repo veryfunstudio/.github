@@ -2,7 +2,9 @@ import fs from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { createHash } from "node:crypto";
-import { games } from "./studio.mjs";
+import { games, site } from "./studio.mjs";
+import { covers } from "./cover.mjs";
+import { publication } from "./profile.mjs";
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 export const sha = (data) => createHash("sha256").update(data).digest("hex");
 export function localReferences(text) {
@@ -10,6 +12,22 @@ export function localReferences(text) {
     .map((match) => match[1] || match[2])
     .filter((value) => !/^(?:https?:|data:)/.test(value));
 }
+export function verifyPictures(html) {
+  const links = [...html.matchAll(/<p\b[^>]*>\s*<a href="([^"]+)"[^>]*>\s*(?:<themed-picture\b[^>]*>)?<picture>([\s\S]*?)<\/picture>(?:<\/themed-picture>)?\s*<\/a>\s*<\/p>/g)];
+  const destinations = [site, ...games.map((game) => game.page)];
+  if (links.length !== destinations.length || html.match(/<img\b/g)?.length !== links.length)
+    throw Error("Each responsive picture needs one linked HTML block");
+  for (const [i, [, href, picture]] of links.entries()) {
+    if (href !== destinations[i]) throw Error("Unexpected image destination: " + href);
+    if (!/<img\b[^>]* alt="[^"]+"/.test(picture)) throw Error("Missing image or alt text for " + href);
+    const actual = localReferences(picture);
+    const game = games[i - 1];
+    const expected = game ? [game.preview, game.feature] : covers.map(({ path }) => path);
+    if (actual.length !== expected.length || !expected.every((path) => actual.includes("../" + path)))
+      throw Error("Wrong responsive artwork for " + href);
+  }
+}
+
 export function verifyGameSections(text) {
   const sections = text.split(/^### /m).slice(1);
   if (sections.length !== games.length) throw Error("Unexpected number of featured games");
@@ -19,16 +37,42 @@ export function verifyGameSections(text) {
   for (const game of games) {
     const body = sections.find((section) => section.startsWith(game.title + "\n"));
     if (!body) throw Error(`Missing section for ${game.title}`);
+    if (!body.includes(" " + game.developer + "\n")) throw Error("Unexpected Play developer for " + game.title);
     const stores = storeLinks(body);
     if (stores.length !== 1 || stores[0] !== game.store || !links(body).includes(game.page))
       throw Error(`Mismatched product or store for ${game.title}`);
   }
 }
 
+async function regular(file) {
+  const info = await fs.lstat(file);
+  if (!info.isFile() || await fs.realpath(file) !== file) throw Error(`Non-portable file: ${file}`);
+  return fs.readFile(file);
+}
+
+export async function render() {
+  const planned = publication();
+  for (const name of planned.keys()) {
+    const file = path.join(root, name);
+    const folder = path.dirname(file);
+    await fs.mkdir(folder, { recursive: true });
+    if (await fs.realpath(folder) !== folder) throw Error(`Linked output folder: ${folder}`);
+    const info = await fs.lstat(file).catch((error) => {
+      if (error.code !== "ENOENT") throw error;
+    });
+    if (info && (!info.isFile() || info.nlink !== 1)) throw Error(`Linked output: ${name}`);
+  }
+  for (const [name, contents] of planned) await fs.writeFile(path.join(root, name), contents);
+}
+
 export async function inventory() {
-  const english = await fs.readFile(path.join(root, "profile/README.md"), "utf8");
-  const chinese = await fs.readFile(path.join(root, "profile/README.zh-CN.md"), "utf8");
-  for (const profile of [english, chinese]) verifyGameSections(profile);
+  const generated = publication();
+  const english = (await regular(path.join(root, "profile/README.md"))).toString();
+  const chinese = (await regular(path.join(root, "profile/README.zh-CN.md"))).toString();
+  for (const profile of [english, chinese]) {
+    verifyPictures(profile);
+    verifyGameSections(profile);
+  }
   const assetsFor = (text) => localReferences(text).sort();
   if (JSON.stringify(assetsFor(english)) !== JSON.stringify(assetsFor(chinese)))
     throw new Error("Bilingual profiles must use the same artwork");
@@ -36,9 +80,6 @@ export async function inventory() {
     [...text.matchAll(/(?:href="|\]\()((?:https:|mailto:)[^"\s)]+)/g)].map((match) => match[1]).sort();
   if (JSON.stringify(destinations(english)) !== JSON.stringify(destinations(chinese)))
     throw new Error("Bilingual profile destinations have drifted");
-  for (const text of [english, chinese])
-    for (const match of text.matchAll(/<img\b([^>]+)>/g))
-      if (!/alt="[^"]+"/.test(match[1])) throw new Error("Profile image needs descriptive alt text");
   const paths = new Set(["profile/README.md", "profile/README.zh-CN.md"]);
   for (const [text, base] of [
     [english, "profile"],
@@ -49,13 +90,14 @@ export async function inventory() {
       if (!target.startsWith(root + path.sep)) throw new Error(`External local asset: ${name}`);
       paths.add(path.relative(root, target));
     }
-  if (assetsFor(english).length !== 10)
-    throw new Error("Expected ten responsive assets in the current profile");
+  for (const name of generated.keys())
+    if (!paths.has(name)) throw Error("Generated file is unreachable: " + name);
   const result = {};
   for (const name of [...paths].sort()) {
     const file = path.join(root, name),
-      data = await fs.readFile(file);
-    if ((await fs.lstat(file)).isSymbolicLink()) throw new Error(`Linked asset is not portable: ${name}`);
+      data = await regular(file);
+    if (generated.has(name) && !data.equals(Buffer.from(generated.get(name))))
+      throw Error("Output has drifted from its source: " + name);
     if (!data.length) throw new Error(`Empty asset: ${name}`);
     if (
       name.endsWith(".webp") &&
@@ -78,6 +120,7 @@ export async function check() {
   );
 }
 if (process.argv[1] && pathToFileURL(path.resolve(process.argv[1])).href === import.meta.url) {
+  if (process.argv.includes("--render")) await render();
   if (process.argv.includes("--write-manifest"))
     await fs.writeFile(
       path.join(root, "assets-manifest.json"),
