@@ -2,7 +2,7 @@ import fs from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { createHash } from "node:crypto";
-import { games, site } from "./studio.mjs";
+import { games, site, studio } from "./studio.mjs";
 import { covers } from "./cover.mjs";
 import { publication } from "./profile.mjs";
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
@@ -39,7 +39,9 @@ export function verifyGameSections(text) {
     if (!body) throw Error(`Missing section for ${game.title}`);
     if (!body.includes(" " + game.developer + "\n")) throw Error("Unexpected Play developer for " + game.title);
     const stores = storeLinks(body);
-    if (stores.length !== 1 || stores[0] !== game.store || !links(body).includes(game.page))
+    const products = links(body).filter((href) => href.startsWith(studio.games) && href !== studio.games);
+    if (stores.length !== 1 || stores[0] !== game.store ||
+        products.length !== 2 || products.some((url) => url !== game.page))
       throw Error(`Mismatched product or store for ${game.title}`);
   }
 }
@@ -50,19 +52,29 @@ async function regular(file) {
   return fs.readFile(file);
 }
 
-export async function render() {
-  const planned = publication();
-  for (const name of planned.keys()) {
-    const file = path.join(root, name);
-    const folder = path.dirname(file);
-    await fs.mkdir(folder, { recursive: true });
-    if (await fs.realpath(folder) !== folder) throw Error(`Linked output folder: ${folder}`);
-    const info = await fs.lstat(file).catch((error) => {
-      if (error.code !== "ENOENT") throw error;
+const manifest = "assets-manifest.json";
+
+async function prepare(base, name) {
+  const parts = name.split("/");
+  if (parts.some((s) => !s || s === "." || s === ".." || /[:\\]/.test(s))) throw Error("Invalid path: " + name);
+  let folder = base;
+  for (const dir of parts.slice(0, -1)) {
+    folder = path.join(folder, dir);
+    await fs.mkdir(folder).catch((error) => {
+      if (error.code !== "EEXIST") throw error;
     });
-    if (info && (!info.isFile() || info.nlink !== 1)) throw Error(`Linked output: ${name}`);
+    if (!(await fs.lstat(folder)).isDirectory()) throw Error("Linked output folder: " + folder);
   }
-  for (const [name, contents] of planned) await fs.writeFile(path.join(root, name), contents);
+  const info = await fs.lstat(path.join(base, name)).catch((error) => {
+    if (error.code !== "ENOENT") throw error;
+  });
+  if (info && (!info.isFile() || info.nlink !== 1)) throw Error("Linked output: " + name);
+}
+
+export async function render(base = root) {
+  const planned = publication();
+  for (const name of [manifest, ...planned.keys()]) await prepare(base, name);
+  for (const [name, contents] of planned) await fs.writeFile(path.join(base, name), contents);
 }
 
 export async function inventory() {
@@ -88,7 +100,7 @@ export async function inventory() {
     for (const name of localReferences(text)) {
       const target = path.resolve(root, base, name);
       if (!target.startsWith(root + path.sep)) throw new Error(`External local asset: ${name}`);
-      paths.add(path.relative(root, target));
+      paths.add(path.relative(root, target).split(path.sep).join("/"));
     }
   for (const name of generated.keys())
     if (!paths.has(name)) throw Error("Generated file is unreachable: " + name);
@@ -99,21 +111,20 @@ export async function inventory() {
     if (generated.has(name) && !data.equals(Buffer.from(generated.get(name))))
       throw Error("Output has drifted from its source: " + name);
     if (!data.length) throw new Error(`Empty asset: ${name}`);
-    if (
-      name.endsWith(".webp") &&
-      (data.toString("ascii", 0, 4) !== "RIFF" || data.toString("ascii", 8, 12) !== "WEBP")
-    )
-      throw new Error(`Invalid WebP: ${name}`);
+    if (name.endsWith(".jpg") && (data.length < 4 || data.readUInt16BE(0) !== 0xffd8 || data.readUInt16BE(data.length - 2) !== 0xffd9))
+      throw new Error(`Invalid JPEG: ${name}`);
+    if (name.endsWith(".svg") && !/^<svg\b[\s\S]*<\/svg>\s*$/.test(data.toString()))
+      throw new Error(`Invalid SVG: ${name}`);
     result[name] = sha(data);
   }
   return result;
 }
 export async function check() {
   const actual = await inventory();
-  const saved = JSON.parse(await fs.readFile(path.join(root, "assets-manifest.json"), "utf8"));
+  const saved = JSON.parse((await regular(path.join(root, manifest))).toString());
   if (JSON.stringify(actual) !== JSON.stringify(saved))
     throw new Error(
-      "Artwork/source inventory changed. Review the files, then run node tools/check.mjs --write-manifest.",
+      "Artwork/source inventory changed. Review the sources, then run npm run render.",
     );
   console.log(
     `PASS: ${Object.keys(actual).length} source/artwork files, bilingual profile links, current artwork`,
@@ -121,10 +132,8 @@ export async function check() {
 }
 if (process.argv[1] && pathToFileURL(path.resolve(process.argv[1])).href === import.meta.url) {
   if (process.argv.includes("--render")) await render();
-  if (process.argv.includes("--write-manifest"))
-    await fs.writeFile(
-      path.join(root, "assets-manifest.json"),
-      JSON.stringify(await inventory(), null, 2) + "\n",
-    );
-  else await check();
+  if (process.argv.includes("--write-manifest")) {
+    await prepare(root, manifest);
+    await fs.writeFile(path.join(root, manifest), JSON.stringify(await inventory(), null, 2) + "\n");
+  } else await check();
 }

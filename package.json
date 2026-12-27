@@ -10,6 +10,7 @@
     "render": "node tools/check.mjs --render --write-manifest",
     "check": "node --test tools/*.test.mjs && node tools/check.mjs",
     "check:site": "node tools/verify-site.mjs",
-    "check:stores": "node tools/verify-site.mjs --stores"
+    "check:stores": "node tools/verify-site.mjs --stores",
+    "check:published": "node tools/verify-published.mjs"
   }
 }

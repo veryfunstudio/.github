@@ -1,11 +1,7 @@
-# Organization profile artwork
+# Artwork policy
 
-`profile/README.md` and `profile/README.zh-CN.md` publish the bilingual organization profile. Their ten images live in `assets/veryfun-20261029/`:
+Choose a puzzle that a visitor can solve from the illustration alone. The move shown on the cover must work when the visitor opens the game. Use shape, direction and position to convey information that color alone could obscure.
 
-- `studio-{light,dark}-{desktop,mobile}.svg`: decorative studio mastheads, labelled as illustrations.
-- `{nova,tile,arrow}-feature.svg`: desktop product preview compositions.
-- `{nova,tile,arrow}-gameplay.jpg`: mobile product previews.
+Use approved product artwork. Preserve the original crop, proportions, promotional text and attribution. Never present a promotional composition as a device capture. Provide useful alternative text and a separate text link for every destination.
 
-Game imagery comes from the VeryFun Studio website and its public store materials. These are composed previews, not device captures or generated game art. The profile supplies real project, store and contact links outside the images.
-
-`assets-manifest.json` records the published files and their hashes. Run `npm run check` before publishing; refresh the inventory only after reviewing an intentional source change.
+Review changes against the [product sources](tools/studio.mjs) and the [published inventory](assets-manifest.json). Retire replaced artwork from the active set and keep its history in version control.

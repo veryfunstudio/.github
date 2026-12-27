@@ -1,13 +1,11 @@
-# VeryFun Studio organization profile
+# VeryFun Studio on GitHub
 
-`profile/README.md` is the published English organization page; `profile/README.zh-CN.md` is its Chinese edition. Both use the same ten responsive light/dark and game-preview assets in `assets/veryfun-20261029/`. Navigation remains native GitHub links.
+[English profile](profile/README.md) · [简体中文](profile/README.zh-CN.md)
 
-## Verification and publishing
+Visitors should be able to try a puzzle, browse a game and reach support in either language. Keep the main actions usable with a keyboard, on a narrow screen and without images.
 
-```sh
-npm run check
-```
+## Maintaining the profile
 
-The checker needs only the Node version in `.nvmrc`. It verifies both language editions, image alternatives, local assets and the committed SHA-256 inventory. After reviewing an intentional artwork change, run `node tools/check.mjs --write-manifest` and check again.
-
-Push verified changes to the default branch to publish the GitHub organization profile. No separate web server or image exporter is required. [ASSETS.md](ASSETS.md) describes source material; [SECURITY.md](SECURITY.md) defines vulnerability reporting.
+- Edit the [game data](tools/studio.mjs), [copy](tools/profile.mjs) or [artwork source](tools/cover.mjs). Regenerate both editions together and review the resulting changes.
+- Use the [project commands](package.json) to check the local build, the [studio and store listings](tools/verify-site.mjs) and the [public result](tools/verify-published.mjs). Treat a failed network check as unresolved until the destination has been verified.
+- Keep [artwork provenance](ASSETS.md) and [maintenance rules](docs/governance/maintenance.md) in scope when reviewing a change. Follow the [security policy](SECURITY.md) when reporting a vulnerability.
