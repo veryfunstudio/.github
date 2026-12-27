@@ -2,6 +2,7 @@ import fs from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { createHash } from "node:crypto";
+import { games } from "./studio.mjs";
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 export const sha = (data) => createHash("sha256").update(data).digest("hex");
 export function localReferences(text) {
@@ -9,9 +10,25 @@ export function localReferences(text) {
     .map((match) => match[1] || match[2])
     .filter((value) => !/^(?:https?:|data:)/.test(value));
 }
+export function verifyGameSections(text) {
+  const sections = text.split(/^### /m).slice(1);
+  if (sections.length !== games.length) throw Error("Unexpected number of featured games");
+  const links = (body) => [...body.matchAll(/(?:href="|\]\()([^"\s)]+)/g)].map((match) => match[1]);
+  const storeLinks = (body) => links(body).filter((url) => url.includes("play.google.com"));
+  if (storeLinks(text).length !== games.length) throw Error("Unexpected Play link outside the catalog");
+  for (const game of games) {
+    const body = sections.find((section) => section.startsWith(game.title + "\n"));
+    if (!body) throw Error(`Missing section for ${game.title}`);
+    const stores = storeLinks(body);
+    if (stores.length !== 1 || stores[0] !== game.store || !links(body).includes(game.page))
+      throw Error(`Mismatched product or store for ${game.title}`);
+  }
+}
+
 export async function inventory() {
   const english = await fs.readFile(path.join(root, "profile/README.md"), "utf8");
   const chinese = await fs.readFile(path.join(root, "profile/README.zh-CN.md"), "utf8");
+  for (const profile of [english, chinese]) verifyGameSections(profile);
   const assetsFor = (text) => localReferences(text).sort();
   if (JSON.stringify(assetsFor(english)) !== JSON.stringify(assetsFor(chinese)))
     throw new Error("Bilingual profiles must use the same artwork");
