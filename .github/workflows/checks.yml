@@ -1,5 +1,7 @@
 name: Organization profile checks
 on:
+  schedule:
+    - cron: '52 3 1 * *'
   push:
     branches: [main]
   pull_request:
